@@ -1,12 +1,12 @@
 import {
   CompiledCustomComponentConfig,
   FieldPortal,
-} from "@swell/easyblocks-core";
+} from "@lololabs/easyblocks-core";
 import {
   InternalAnyTinaField,
   InternalField,
   stripRichTextPartSelection,
-} from "@swell/easyblocks-core/_internals";
+} from "@lololabs/easyblocks-core/_internals";
 import { dotNotationGet } from "@easyblocks/utils";
 import type { EditorContextType } from "./EditorContext";
 import { pathToCompiledPath } from "./pathToCompiledPath";

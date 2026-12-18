@@ -1,6 +1,7 @@
 import {
   CompilationCache,
   CompilationMetadata,
+  CompiledShopstoryComponentConfig,
   Config,
   DeviceRange,
   Document,
@@ -22,12 +23,14 @@ import {
   normalizeInput,
   responsiveValueGet,
   validate,
-} from "@swell/easyblocks-core";
+} from "@lololabs/easyblocks-core";
 import {
   CanvasLoadedEvent,
   ChangeResponsiveEvent,
   CompilationContextType,
   ComponentPickerOpenedEvent,
+  EasyblocksCanvasBridge,
+  EasyblocksCanvasBridgePayload,
   FormChangeEvent,
   InternalComponentDefinition,
   ItemInsertedEvent,
@@ -46,7 +49,7 @@ import {
   findComponentDefinitionById,
   parsePath,
   traverseComponents,
-} from "@swell/easyblocks-core/_internals";
+} from "@lololabs/easyblocks-core/_internals";
 import { Colors, Fonts, useToaster } from "@easyblocks/design-system";
 import { dotNotationGet, uniqueId, useForceRerender } from "@easyblocks/utils";
 import throttle from "lodash.throttle";
@@ -114,9 +117,10 @@ const SidebarAndContentContainer = styled.div<{ height: "100vh" | "100%" }>`
 `;
 
 const SidebarContainer = styled.div`
-  flex: 0 0 240px;
-  background: ${Colors.white};
-  border-left: 1px solid ${Colors.black100};
+  flex: 0 0 var(--eb-sidebar-width, 316px);
+  background: var(--eb-surface, ${Colors.white});
+  border-left: 1px solid var(--eb-border, #e2e8f0);
+  box-shadow: -2px 0 14px rgba(15, 23, 42, 0.04);
   box-sizing: border-box;
 
   > * {
@@ -124,6 +128,20 @@ const SidebarContainer = styled.div`
   }
 
   overflow-y: auto;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 9999px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+    border-left: none;
+  }
 `;
 
 const DataSaverRoot = styled.div`
@@ -158,8 +176,9 @@ const DataSaverModal = styled.div`
 `;
 
 const AuthenticationScreen = styled.div`
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -176,6 +195,7 @@ interface EditorProps {
   locale?: string;
   readOnly: boolean;
   documentId: string | null;
+  documentRevision?: number;
   rootComponentId: string | null;
   rootTemplateId: string | null;
   save?: (document: Document) => Promise<void>;
@@ -190,6 +210,8 @@ interface EditorProps {
   >;
   components?: Record<string, ComponentType<any>>;
   scale?: boolean;
+  heightMode?: "viewport" | "container" | "full";
+  theme?: "studio" | "classic";
   canvasURL?: string;
   pickers?: Record<string, TemplatePicker>;
   disableShortcuts?: boolean;
@@ -203,36 +225,54 @@ function EditorBackendInitializer(props: EditorProps) {
   const [document, setDocument] = useState<Document | null>(null);
 
   useEffect(() => {
+    let cancelled = false;
+
     async function run() {
       try {
         if (props.documentId) {
-          const document = await props.config.backend.documents.get({
+          const nextDoc = await props.config.backend.documents.get({
             id: props.documentId,
           });
 
-          if (!document) {
+          if (cancelled) return;
+
+          if (!nextDoc) {
             throw new Error(
               `Can't fetch document with id: ${props.documentId}`
             );
           }
 
-          setDocument(document);
+          setError(undefined);
+          setDocument(nextDoc);
         } else {
+          if (cancelled) return;
+          setError(undefined);
           setDocument(null);
         }
-      } catch (error) {
-        console.error(error);
+      } catch (err) {
+        if (cancelled) return;
+        console.error(err);
         setError(
           `Backend initialization error, check out console for more details.`
         );
         return;
       }
 
-      setEnabled(true);
+      if (!cancelled) {
+        setEnabled(true);
+      }
     }
 
     run();
-  }, [props.documentId, props.config.backend.documents]);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    props.documentId,
+    props.documentRevision,
+    props.config.backend.documents,
+  ]);
 
   if (!enabled) {
     return <AuthenticationScreen>Loading...</AuthenticationScreen>;
@@ -347,7 +387,6 @@ interface EditorContentProps extends EditorProps {
   compilationContext: CompilationContextType;
   initialDocument: Document | null;
   initialEntry: NoCodeComponentEntry;
-  heightMode?: "viewport" | "full";
 }
 
 function parseExternalDataId(externalDataId: string): {
@@ -611,6 +650,7 @@ const EditorContent = memo(
   ({
     compilationContext,
     heightMode = "viewport",
+    theme = "studio",
     initialDocument,
     initialEntry,
     externalData,
@@ -695,9 +735,22 @@ const EditorContent = memo(
       const documentPrefix = initialDocument?.id
         ? `-${initialDocument.id}`
         : "";
+      const versionSuffix =
+        initialDocument?.version !== undefined
+          ? `-v${initialDocument.version}`
+          : "";
+      const revisionSuffix =
+        props.documentRevision !== undefined
+          ? `-r${props.documentRevision}`
+          : "";
 
-      return `easyblocks-editor-${initialEntry._id}${documentPrefix}`;
-    }, [initialEntry._id, initialDocument?.id]);
+      return `easyblocks-editor-${initialEntry._id}${documentPrefix}${versionSuffix}${revisionSuffix}`;
+    }, [
+      initialEntry._id,
+      initialDocument?.id,
+      initialDocument?.version,
+      props.documentRevision,
+    ]);
 
     const [editableData, form] = useForm({
       id: formId,
@@ -715,7 +768,12 @@ const EditorContent = memo(
       [form]
     );
 
-    const { undo, redo, push } = useEditorHistory({
+    const {
+      undo,
+      redo,
+      push,
+      reset: resetHistory,
+    } = useEditorHistory({
       onChange: onHistoryChange,
     });
 
@@ -981,12 +1039,17 @@ const EditorContent = memo(
     window.editorWindowAPI.compiled = renderableContent;
     window.editorWindowAPI.externalData = externalData;
 
+    const initialEntryRef = useRef(initialEntry);
+    initialEntryRef.current = initialEntry;
+
     useEffect(() => {
-      push({
-        config: initialEntry,
+      compilationCache.clear();
+      setFocussedField([]);
+      resetHistory({
+        config: initialEntryRef.current,
         focussedField: [],
       });
-    }, []);
+    }, [compilationCache, formId, resetHistory]);
 
     const [canvasLoaded, setCanvasLoaded] = useState(false);
 
@@ -1205,36 +1268,118 @@ const EditorContent = memo(
         "shopstory-canvas"
       ) as HTMLIFrameElement | null;
       shopstoryCanvasIframe.current = iframe;
+      return () => {
+        if (iframe) {
+          try {
+            iframe.src = "about:blank";
+          } catch {
+            // Ignore teardown errors
+          }
+        }
+        shopstoryCanvasIframe.current = null;
+      };
     }, []);
 
+    const focussedFieldRef = useRef(focussedField);
+    focussedFieldRef.current = focussedField;
+    const isEditingRef = useRef(isEditing);
+    isEditingRef.current = isEditing;
+
+    const bridgeRef = useRef<EasyblocksCanvasBridge | null>(null);
+    if (!bridgeRef.current && typeof window !== "undefined") {
+      const listeners = new Set<
+        (payload: EasyblocksCanvasBridgePayload) => void
+      >();
+      const bridge: EasyblocksCanvasBridge = {
+        current: null,
+        listeners,
+        subscribe(fn) {
+          listeners.add(fn);
+          if (bridge.current) {
+            fn(bridge.current);
+          }
+          return () => {
+            listeners.delete(fn);
+          };
+        },
+        emit(payload) {
+          bridge.current = payload;
+          listeners.forEach((fn) => fn(payload));
+        },
+      };
+      bridgeRef.current = bridge;
+      window.__easyblocksCanvasBridge = bridge;
+    }
+
+    useEffect(() => {
+      const bridge = bridgeRef.current;
+      if (bridge && typeof window !== "undefined") {
+        window.__easyblocksCanvasBridge = bridge;
+      }
+      return () => {
+        if (
+          typeof window !== "undefined" &&
+          window.__easyblocksCanvasBridge === bridge
+        ) {
+          delete window.__easyblocksCanvasBridge;
+        }
+      };
+    }, []);
+
+    const canvasRafRef = useRef<number | null>(null);
+    const latestPayloadRef = useRef<EasyblocksCanvasBridgePayload | null>(null);
+
     const sendCanvasData = useCallback(() => {
-      setFocussedField((focussedField) => {
-        setEditing((isEditing) => {
-          const cleanedCompiled = { ...renderableContent, __editing: null };
+      const cleanedCompiled = {
+        ...renderableContent,
+        __editing: null,
+      } as unknown as CompiledShopstoryComponentConfig;
+
+      latestPayloadRef.current = {
+        compiled: cleanedCompiled,
+        meta,
+        externalData: externalData,
+        formValues: form.values,
+        definitions: meta?.vars?.definitions ?? {
+          components: [],
+          actions: [],
+          links: [],
+          textModifiers: [],
+        },
+        locale: editorContext.contextParams.locale,
+        locales: editorContext.locales,
+        isEditing: isEditingRef.current,
+        devices: editorContext.devices,
+        focussedField: focussedFieldRef.current,
+        disableShortcuts: Boolean(props.disableShortcuts),
+      };
+
+      if (canvasRafRef.current !== null) {
+        return;
+      }
+
+      canvasRafRef.current = requestAnimationFrame(() => {
+        canvasRafRef.current = null;
+        const payload = latestPayloadRef.current;
+        if (!payload) {
+          return;
+        }
+
+        const bridge = bridgeRef.current;
+        if (bridge && bridge.listeners.size > 0) {
+          bridge.emit(payload);
+        } else {
+          if (bridge) {
+            bridge.current = payload;
+          }
           shopstoryCanvasIframe.current?.contentWindow?.postMessage(
             {
               type: "@easyblocks/canvas-data",
-              data: JSON.stringify({
-                compiled: cleanedCompiled,
-                meta,
-                externalData: externalData,
-                formValues: form.values,
-                definitions: [],
-                locale: editorContext.contextParams.locale,
-                locales: editorContext.locales,
-                isEditing,
-                devices: editorContext.devices,
-                focussedField,
-                disableShortcuts: Boolean(props.disableShortcuts),
-              }),
+              data: JSON.stringify(payload),
             },
             "*"
           );
-
-          return isEditing;
-        });
-
-        return focussedField;
+        }
       });
     }, [
       editorContext.contextParams.locale,
@@ -1252,13 +1397,23 @@ const EditorContent = memo(
       if (window.editorWindowAPI.onUpdate) {
         window.editorWindowAPI.onUpdate();
       }
-    }, [sendCanvasData, canvasLoaded]);
+    }, [sendCanvasData, canvasLoaded, focussedField, isEditing]);
+
+    useEffect(() => {
+      return () => {
+        if (canvasRafRef.current !== null) {
+          cancelAnimationFrame(canvasRafRef.current);
+          canvasRafRef.current = null;
+        }
+      };
+    }, []);
 
     const [isDataSaverOverlayOpen, setDataSaverOverlayOpen] = useState(false);
 
     useEditorGlobalKeyboardShortcuts(editorContext);
 
-    const { saveNow } = useDataSaver(initialDocument, editorContext);
+    const { saveNow, flushSave } = useDataSaver(initialDocument, editorContext);
+    window.editorWindowAPI.flushSave = flushSave;
 
     const onTopBarClose = useCallback(() => {
       setDataSaverOverlayOpen(true);
@@ -1285,7 +1440,17 @@ const EditorContent = memo(
     }, []);
 
     return (
-      <div id="shopstory-app" style={{ height: appHeight, overflow: "hidden" }}>
+      <div
+        id="shopstory-app"
+        data-easyblocks-theme={theme}
+        style={{
+          height: appHeight,
+          overflow: "hidden",
+          contain: "layout style",
+          fontFamily:
+            'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+        }}
+      >
         {isDataSaverOverlayOpen && (
           <DataSaverRoot>
             <DataSaverOverlay />

@@ -143,7 +143,10 @@ test("returns whole component config when all text is selected", () => {
   expect(
     getRichTextComponentConfigFragment(
       sourceRichTextComponentConfig,
-      testEditorContext
+      testEditorContext.focussedField,
+      testEditorContext.contextParams.locale,
+      testEditorContext.form.values,
+      testEditorContext.definitions
     )
   ).toEqual(expectedRichTextComponentConfigFragment);
 });
@@ -308,7 +311,10 @@ test("returns fragment of component config when is bulleted list and only last l
   expect(
     getRichTextComponentConfigFragment(
       sourceRichTextComponentConfig,
-      testEditorContext
+      testEditorContext.focussedField,
+      testEditorContext.contextParams.locale,
+      testEditorContext.form.values,
+      testEditorContext.definitions
     )
   ).toEqual(expectedRichTextComponentConfigFragment);
 });

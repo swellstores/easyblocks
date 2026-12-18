@@ -1,7 +1,7 @@
 import {
   ComponentBuilder,
   ComponentBuilderProps,
-} from "@swell/easyblocks-core/_internals";
+} from "@lololabs/easyblocks-core/_internals";
 import React from "react";
 import { BlocksControls } from "./BlockControls";
 

@@ -1,4 +1,4 @@
-import { ExternalData } from "@swell/easyblocks-core";
+import { ExternalData } from "@lololabs/easyblocks-core";
 import React, { createContext, ReactNode, useContext, memo } from "react";
 
 const ExternalDataContext = createContext<ExternalData>({});

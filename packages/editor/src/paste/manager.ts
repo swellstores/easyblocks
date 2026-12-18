@@ -1,4 +1,4 @@
-import { NoCodeComponentEntry } from "@swell/easyblocks-core";
+import { NoCodeComponentEntry } from "@lololabs/easyblocks-core";
 import { Destination } from "./destinationResolver";
 
 function pasteManager() {

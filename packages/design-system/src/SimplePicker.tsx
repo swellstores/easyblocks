@@ -6,7 +6,8 @@ import { Colors } from "./colors";
 import { Icons } from "./icons";
 import { Fonts } from "./fonts";
 import styled, { css, keyframes } from "styled-components";
-import debounce from "lodash/debounce";
+import lodash from "lodash";
+const { debounce } = lodash;
 import { ThumbnailButton } from "./ThumbnailButton";
 
 export type SimplePickerItem = {

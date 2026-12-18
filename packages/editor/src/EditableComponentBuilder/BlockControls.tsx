@@ -9,12 +9,12 @@ import {
   CompiledShopstoryComponentConfig,
   ComponentCollectionSchemaProp,
   SerializedRenderableComponentDefinition,
-} from "@swell/easyblocks-core";
+} from "@lololabs/easyblocks-core";
 import {
   parsePath,
   useEasyblocksCanvasContext,
   useEasyblocksMetadata,
-} from "@swell/easyblocks-core/_internals";
+} from "@lololabs/easyblocks-core/_internals";
 import { Colors } from "@easyblocks/design-system";
 import { toArray } from "@easyblocks/utils";
 import React, { Fragment } from "react";
@@ -35,7 +35,17 @@ interface BlocksControlsProps {
   index: number;
   length: number;
 }
-export function BlocksControls({
+export function BlocksControls(props: BlocksControlsProps) {
+  const canvasContext = useEasyblocksCanvasContext();
+
+  if (!canvasContext) {
+    return null;
+  }
+
+  return <BlocksControlsInner {...props} canvasContext={canvasContext} />;
+}
+
+function BlocksControlsInner({
   children,
   path,
   disabled,
@@ -43,13 +53,10 @@ export function BlocksControls({
   id,
   index,
   length,
-}: BlocksControlsProps) {
-  const canvasContext = useEasyblocksCanvasContext();
-
-  if (!canvasContext) {
-    return null;
-  }
-
+  canvasContext,
+}: BlocksControlsProps & {
+  canvasContext: NonNullable<ReturnType<typeof useEasyblocksCanvasContext>>;
+}) {
   const { focussedField, formValues } = canvasContext;
 
   const meta = useEasyblocksMetadata();

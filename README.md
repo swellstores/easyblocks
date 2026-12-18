@@ -1,46 +1,122 @@
-# Easyblocks
+# LOLOLabs Easyblocks SDK
 
-The React toolkit for building completely customised visual page builders.
+The React toolkit for building completely customised visual page builders — forked and enhanced by **LOLOLabs** with React 18 & 19 support, zero-copy canvas bridging, instant page switching, Studio UI theme, offscreen paint containment, and an ultra-lightweight standalone iframe canvas runtime.
 
-It's focused on simplicity for end-users (no HTML/CSS) and flexibilty for developers (built as a framework).
+## Packages
 
-**Live demo**: [https://easyblocks-demo.vercel.app/](https://easyblocks-demo.vercel.app/)  
-**Docs**: [https://docs.easyblocks.io/](https://docs.easyblocks.io/)
+| Package                                          | Description                                                                                                                                                    |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`@lololabs/easyblocks-core`](packages/core)     | Core compiler, `<Easyblocks />` renderer, `renderBox` / `getSectionPaintStyle` helpers, and `IndexedDBBackend`                                                 |
+| [`@lololabs/easyblocks-editor`](packages/editor) | Visual Studio editor (`<EasyblocksEditor />`) with container embedding, rAF-coalesced zero-copy bridge, idle autosave, and Studio UI theme                     |
+| [`@lololabs/easyblocks-canvas`](packages/canvas) | Standalone lightweight iframe canvas runtime (`<EasyblocksCanvasRuntime />`) with zero dependency on `easyblocks-editor`, `styled-components`, or `final-form` |
 
-Easyblocks explained in under 10 mins:
+## Installation
 
-[![Screenshot-2024-02-12-at-15-08-51.png](https://i.postimg.cc/tTYqBNxN/Screenshot-2024-02-12-at-15-08-51.png)](https://www.youtube.com/watch?v=iNVVb_snEiI)
+```bash
+pnpm add @lololabs/easyblocks-core @lololabs/easyblocks-editor @lololabs/easyblocks-canvas
+```
 
-## Main features
+Peer dependencies support React `^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0`.
 
-- **Embeddable**: Easyblocks editor is designed to be embeddedable into other products
-- **Out-of-the-box visual building logic**: drag&drop, nested selections, inline rich text, multi-selection, styling fields (responsive), design tokens, history management, localisation, templates, dynamic data
-- **Simple for end-users**. Not based on HTML/CSS but on [No-Code Components](https://docs.easyblocks.io/essentials/no-code-components).
-- **Bring your own components and templates**. Easyblocks is built as a framework.You decide what components are available, their variants, styling options, simplicity levels, children components, constraints, etc.
-- **[Bring your own data](https://docs.easyblocks.io/essentials/external-data)**. Connect any data source, fully control data fetching and data picker widget. The data can be dynamic.
-- **Server-side rendering**. Fully compatible with modern frameworks like [next.js](https://nextjs.org/) or [Remix](https://remix.run/), but can also render to pure HTML/CSS. All the heavy lifting happens on the server - no browser rendering and layout shifts.
+## Quick Start
 
-## Why?
+### 1. Editor Host (`<EasyblocksEditor />`)
 
-If you need a custom text editor there are so many solutions available: Slate, Lexical, TinyMCE, CKEditor, etc. But if you need a custom page builder there's a huge chance you must build one from scratch. And it’s an awfully expensive and tedious process.
+Embed the editor inside a parent container without reloading the canvas iframe when switching pages or resetting documents:
 
-The goal behind Easyblocks is to make it possible to create truly state-of-the-art visual page building experiences in weeks instead of years, without compromising flexibility.
+```tsx
+import { EasyblocksEditor } from "@lololabs/easyblocks-editor";
+import { createIndexedDBBackend } from "@lololabs/easyblocks-core";
 
-## How?
+const backend = createIndexedDBBackend({ dbName: "my_builder_v1" });
 
-Easyblocks can handle a wide range of seemingly different visual experiences thanks to a very clear separation between what's common for all visual builders and what's custom and project-specific. The Easyblocks editor knows how to handle common visual builder logic (drag&drop, nested selections, inline rich text, responsive styling fields, etc), but at the same time doesn't know anything about project-specific things like your [components](https://docs.easyblocks.io/essentials/no-code-components), [data sources](https://docs.easyblocks.io/essentials/external-data) or [templates](https://docs.easyblocks.io/essentials/templates). Project-specific stuff can be defined with code using Easyblocks framework, which is based on a novel concept called [No-Code Components](https://docs.easyblocks.io/essentials/no-code-components).
+export function BuilderPage({
+  documentId,
+  documentRevision,
+}: {
+  documentId: string;
+  documentRevision: number;
+}) {
+  return (
+    <div style={{ height: "100vh", width: "100vw" }}>
+      <EasyblocksEditor
+        config={{
+          backend,
+          locales: [{ code: "en", label: "English" }],
+          components,
+        }}
+        documentId={documentId}
+        documentRevision={documentRevision}
+        heightMode="container"
+        theme="studio"
+        canvasURL="/easyblocks-canvas"
+      />
+    </div>
+  );
+}
+```
 
-Please go to our [docs](https://docs.easyblocks.io) to learn more.
+#### Editor Props Added in LOLOLabs SDK
 
-## Authors
+- `heightMode?: "viewport" | "container" | "full"` — sizes the editor to `100vh` (`"viewport"`) or `100%` of its parent container (`"container"` / `"full"`).
+- `documentRevision?: number` — triggers an in-place document reload (e.g. on page reset) while keeping the canvas iframe mounted.
+- `theme?: "studio" | "classic"` — selects the built-in Studio UI theme (default: `"studio"`) or `"classic"`.
+- `window.editorWindowAPI.flushSave?.()` — flushes pending local edits immediately before switching pages without disabling subsequent auto-save ticks.
 
-Easyblocks is built by the team behind [Shopstory](https://shopstory.app) - a visual builder for headless CMSes. Easyblocks is basically an internal Shopstory engine cleaned up and open-sourced ❤️
+### 2. Lightweight Canvas Iframe Route (`<EasyblocksCanvasRuntime />`)
 
-## Contact
+Mount `@lololabs/easyblocks-canvas` on your dedicated `canvasURL` route to keep the iframe bundle minimal (no `easyblocks-editor`, `styled-components`, or `final-form`):
 
-You can leave the questions or issues here. Alternatively, contact us via:
+```tsx
+import { EasyblocksCanvasRuntime } from "@lololabs/easyblocks-canvas";
 
-1. [Twitter/X](https://twitter.com/ardabrowski)
-2. [E-mail](mailto:andrzej@easyblocks.io)
+export default function EasyblocksCanvasPage() {
+  return <EasyblocksCanvasRuntime components={myCanvasComponents} />;
+}
+```
 
-High five! ✋
+### 3. Rendering `<Box />` ForwardRef Elements & Long Pages
+
+`@lololabs/easyblocks-core` compiles `styles().styled` boxes into pre-created React `<Box />` `ForwardRef` elements rather than component constructors. Use `renderBox`, `resolveTextValue`, and `getSectionPaintStyle` in your block renderers:
+
+```tsx
+import {
+  renderBox,
+  resolveTextValue,
+  getSectionPaintStyle,
+  type EasyblocksBoxElement,
+  type NoCodeComponentProps,
+} from "@lololabs/easyblocks-core";
+
+export function SectionRenderer({
+  Root,
+  Inner,
+  content,
+  __easyblocks,
+}: NoCodeComponentProps & {
+  Root: EasyblocksBoxElement;
+  Inner: EasyblocksBoxElement;
+  content: React.ReactNode;
+}) {
+  return renderBox(
+    Root,
+    { as: "section", style: getSectionPaintStyle(__easyblocks, 360) },
+    renderBox(Inner, undefined, content)
+  );
+}
+```
+
+For void elements such as `<img>`, omit or pass `undefined` as the third argument to `renderBox(Img, { alt: "..." })`.
+
+## Development
+
+```bash
+pnpm install
+pnpm run build
+pnpm run check
+pnpm run test
+```
+
+## License
+
+AGPL-3.0-only — see [LICENSE.md](LICENSE.md).

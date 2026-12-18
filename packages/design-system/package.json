@@ -8,8 +8,11 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
+      "import": "./dist/es/index.js",
+      "require": "./dist/cjs/index.js",
       "browser": "./dist/es/index.js",
-      "node": "./dist/cjs/index.js"
+      "node": "./dist/cjs/index.js",
+      "default": "./dist/cjs/index.js"
     }
   },
   "sideEffects": false,
@@ -28,20 +31,20 @@
     "styled-components": "^6.0.7"
   },
   "devDependencies": {
-    "@easyblocks/build-tools": "^1.0.10",
+    "@easyblocks/build-tools": "workspace:*",
     "@types/lodash": "^4.14.191",
     "@types/react": "^18.2.20",
     "@types/react-dom": "^18.2.7",
     "@types/react-modal": "^3.13.1"
   },
   "peerDependencies": {
-    "react": "^16.8.0 || ^17.0.0-rc.1 || ^18.0.0"
+    "react": "^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0"
   },
   "scripts": {
     "dev": "concurrently -n bundle,emit-declarations 'npm run bundle:watch' 'npm run emit-declarations:watch'",
-    "build": "npm run bundle && npm run emit-declarations",
-    "bundle": "NODE_ENV=production rollup -c rollup.config.js",
-    "bundle:watch": "NODE_ENV=development rollup -c rollup.config.js --watch",
+    "build": "rollup -c rollup.config.js && tsc",
+    "bundle": "rollup -c rollup.config.js",
+    "bundle:watch": "rollup -c rollup.config.js --watch",
     "emit-declarations": "tsc",
     "emit-declarations:watch": "tsc --watch --preserveWatchOutput"
   },

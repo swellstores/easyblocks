@@ -3,7 +3,7 @@ import {
   Easyblocks,
   getDefaultLocale,
   type RenderableDocument,
-} from "@swell/easyblocks-core";
+} from "@lololabs/easyblocks-core";
 import React, { useEffect, useState } from "react";
 import { parseQueryParams } from "./parseQueryParams";
 import { EasyblocksEditorProps } from "./EasyblocksEditorProps";
@@ -45,7 +45,7 @@ export const PreviewRenderer: React.FC<EasyblocksEditorProps> = (props) => {
 
     (async () => {
       const { buildDocument, buildEntry } = await import(
-        "@swell/easyblocks-core"
+        "@lololabs/easyblocks-core"
       );
 
       if (mode === "document") {

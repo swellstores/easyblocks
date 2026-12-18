@@ -2,7 +2,7 @@ import type { useSortable } from "@dnd-kit/sortable";
 import {
   selectionFramePositionChanged,
   useEasyblocksCanvasContext,
-} from "@swell/easyblocks-core/_internals";
+} from "@lololabs/easyblocks-core/_internals";
 import { Colors } from "@easyblocks/design-system";
 import React, { MouseEvent, ReactNode, useEffect, useState } from "react";
 
@@ -111,12 +111,7 @@ function SelectionFrameController({
   });
 
   const canvasContext = useEasyblocksCanvasContext();
-
-  if (!canvasContext) {
-    return null;
-  }
-
-  const { focussedField } = canvasContext;
+  const focussedField = canvasContext?.focussedField;
 
   useEffect(() => {
     return () => {
@@ -143,6 +138,10 @@ function SelectionFrameController({
       }
     };
   });
+
+  if (!canvasContext) {
+    return null;
+  }
 
   return (
     <div

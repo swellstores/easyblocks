@@ -1,4 +1,4 @@
-import { Devices, Locale } from "@swell/easyblocks-core";
+import { Devices, Locale } from "@lololabs/easyblocks-core";
 import {
   ButtonGhost,
   Colors,
@@ -16,13 +16,13 @@ import React, { ReactNode, useRef, useCallback, memo } from "react";
 import styled from "styled-components";
 import { useOnClickNTimes } from "./useOnClickNTimes";
 
-export const TOP_BAR_HEIGHT = 40;
+export const TOP_BAR_HEIGHT = 42;
 
 const TopBar = styled.div`
   position: relative;
   box-sizing: border-box;
-  background-color: white;
-  border-bottom: 1px solid #eaeaea;
+  background-color: var(--eb-surface, #ffffff);
+  border-bottom: 1px solid var(--eb-border, #e2e8f0);
   padding: 0 64px;
   min-height: ${TOP_BAR_HEIGHT}px;
   display: flex;

@@ -5,14 +5,14 @@
 Install the packages:
 
 ```bash
-npm install @swell/easyblocks-editor @swell/easyblocks-core
+npm install @lololabs/easyblocks-editor @lololabs/easyblocks-core
 ```
 
 Create the Editor page:
 
 ```typescript
-import { EasyblocksEditor } from "@swell/easyblocks-editor";
-import { Config, EasyblocksBackend } from "@swell/easyblocks-core";
+import { EasyblocksEditor } from "@lololabs/easyblocks-editor";
+import { Config, EasyblocksBackend } from "@lololabs/easyblocks-core";
 import { ReactElement } from "react";
 
 const easyblocksConfig: Config = {

@@ -10,11 +10,11 @@ import {
   isTrulyResponsiveValue,
   responsiveValueFindDeviceWithDefinedValue,
   responsiveValueForceGet,
-} from "@swell/easyblocks-core";
+} from "@lololabs/easyblocks-core";
 import {
   InternalField,
   isExternalSchemaProp,
-} from "@swell/easyblocks-core/_internals";
+} from "@lololabs/easyblocks-core/_internals";
 import {
   Fonts,
   Loader,
@@ -397,7 +397,7 @@ const FieldWrapper = styled.div<FieldWrapperProps>`
       flex-grow: 1;
     `}
   position: relative;
-  padding: 4px 16px;
+  padding: 6px 16px;
 `;
 
 const FieldLabelWrapper = styled.div<{ isFullWidth: boolean }>`
@@ -407,7 +407,7 @@ const FieldLabelWrapper = styled.div<{ isFullWidth: boolean }>`
   flex-direction: row;
   align-items: center;
   ${({ isFullWidth }) => isFullWidth && { width: "100%" }}
-  min-height: 28px;
+  min-height: 30px;
   overflow: hidden;
 `;
 
@@ -418,7 +418,10 @@ type FieldLabelProps = {
 const FieldLabel = styled.label<FieldLabelProps>`
   all: unset;
   ${Fonts.body};
-  color: ${({ isError }) => (isError ? "red" : "#000")};
+  font-size: 12px;
+  font-weight: 500;
+  color: ${({ isError }) =>
+    isError ? "red" : "var(--eb-text-secondary, #475569)"};
   text-overflow: ellipsis;
   overflow: hidden;
   cursor: default;
@@ -463,5 +466,5 @@ const FieldInputWrapper = styled.div<FieldInputWrapper>`
       : css`
           width: 100%;
         `};
-  min-height: 28px;
+  min-height: 32px;
 `;

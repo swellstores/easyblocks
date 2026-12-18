@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 1.0.0
+
+- Forked and published as `@lololabs/easyblocks-editor` with React 16.8–19 peer dependency support and bundled `@easyblocks/design-system`.
+- Added `heightMode`, `documentRevision`, and `theme` (`"studio"` / `"classic"`) props on `<EasyblocksEditor />`.
+- Added zero-reload page switching & in-place reset (`EditorBackendInitializer`, `EditorHistory.reset`, per-version `formId`).
+- Added rAF-coalesced zero-copy `window.__easyblocksCanvasBridge`, idle-scheduled `useDataSaver` with `flushSave`, iframe/bridge teardown on unmount, and built-in Studio UI theme.
+
 ## [1.0.24](https://github.com/swellstores/easyblocks/compare/v1.0.23...v1.0.24) (2025-05-12)
 
 **Note:** Version bump only for package @swell/easyblocks-editor

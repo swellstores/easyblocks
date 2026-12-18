@@ -65,6 +65,36 @@ const theme = css`
     --tina-sidebar-width: 340px;
     --tina-sidebar-header-height: 60px;
     --tina-toolbar-height: 62px;
+
+    --eb-sidebar-width: 316px;
+    --eb-stage-bg: #eef2f6;
+    --eb-stage-dot: #cbd5e1;
+    --eb-surface: #ffffff;
+    --eb-surface-muted: #f8fafc;
+    --eb-surface-hover: #f1f5f9;
+    --eb-border: #e2e8f0;
+    --eb-border-hover: #cbd5e1;
+    --eb-text: #0f172a;
+    --eb-text-secondary: #475569;
+    --eb-text-muted: #64748b;
+    --eb-accent: #2563eb;
+    --eb-accent-ring: rgba(37, 99, 235, 0.14);
+  }
+
+  [data-easyblocks-theme="classic"] {
+    --eb-sidebar-width: 240px;
+    --eb-stage-bg: #e5e5e5;
+    --eb-stage-dot: transparent;
+    --eb-surface: #ffffff;
+    --eb-surface-muted: #fafafa;
+    --eb-surface-hover: #f5f5f5;
+    --eb-border: rgba(0, 0, 0, 0.1);
+    --eb-border-hover: rgba(0, 0, 0, 0.2);
+    --eb-text: #000000;
+    --eb-text-secondary: #000000;
+    --eb-text-muted: rgba(0, 0, 0, 0.4);
+    --eb-accent: #2296fe;
+    --eb-accent-ring: rgba(34, 150, 254, 0.2);
   }
 `;
 
@@ -74,17 +104,18 @@ export const GlobalStyles = createGlobalStyle`
 
 const tina_reset_styles = css`
   * {
-    font-family: "Inter", sans-serif;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
     &::-webkit-scrollbar {
-      width: 8px;
+      width: 6px;
     }
-    ::-webkit-scrollbar-track {
+    &::-webkit-scrollbar-track {
       background: transparent;
-      border-left: 1px solid var(--tina-color-grey-2);
+      border-left: none;
     }
     &::-webkit-scrollbar-thumb {
-      background-color: var(--tina-color-grey-3);
-      border-radius: 0;
+      background-color: #cbd5e1;
+      border-radius: 9999px;
       border: none;
     }
   }

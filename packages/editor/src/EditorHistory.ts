@@ -1,4 +1,4 @@
-import { NoCodeComponentEntry } from "@swell/easyblocks-core";
+import { NoCodeComponentEntry } from "@lololabs/easyblocks-core";
 import { deepCompare } from "@easyblocks/utils";
 
 const HISTORY_SIZE = 50;
@@ -39,6 +39,14 @@ class EditorHistory {
 
     this.values.push(value);
     this.currentIndex = this.values.length - 1;
+  }
+
+  reset(entry?: HistoryEntry) {
+    this.values = [];
+    this.currentIndex = -1;
+    if (entry) {
+      this.push(entry);
+    }
   }
 
   replace(value: HistoryEntry) {

@@ -42,4 +42,7 @@ export * from "./compiler/builtins/$richText/builders";
 export {
   EasyblocksCanvasProvider,
   useEasyblocksCanvasContext,
+  type EasyblocksCanvasBridge,
+  type EasyblocksCanvasBridgePayload,
+  type EasyblocksCanvasState,
 } from "./components/EasyblocksCanvasProvider";

@@ -1,5 +1,5 @@
 import React from "react";
-import { InternalField } from "@swell/easyblocks-core/_internals";
+import { InternalField } from "@lololabs/easyblocks-core/_internals";
 
 import { Form, FormOptions } from "../../form";
 

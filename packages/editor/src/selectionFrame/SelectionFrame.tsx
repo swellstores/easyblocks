@@ -1,13 +1,13 @@
 import {
   CompiledShopstoryComponentConfig,
   EditingInfoBase,
-} from "@swell/easyblocks-core";
+} from "@lololabs/easyblocks-core";
 import {
   SelectionFramePositionChangedEvent,
   findComponentDefinitionById,
   isSchemaPropCollection,
   parsePath,
-} from "@swell/easyblocks-core/_internals";
+} from "@lololabs/easyblocks-core/_internals";
 import { dotNotationGet } from "@easyblocks/utils";
 import React, { useLayoutEffect, useCallback, memo } from "react";
 import { EditorContextType, useEditorContext } from "../EditorContext";

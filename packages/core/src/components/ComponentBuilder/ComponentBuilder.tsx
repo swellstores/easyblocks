@@ -202,6 +202,7 @@ function getCompiledSubcomponents(
     const elements = compiledArray.map((compiledChild, index) =>
       "_component" in compiledChild ? (
         <ComponentBuilder
+          key={compiledChild._id || index}
           path={`${path}.${index}`}
           compiled={compiledChild}
           components={components}
@@ -225,7 +226,7 @@ function getCompiledSubcomponents(
   let elements = compiledArray.map((compiledChild, index) =>
     "_component" in compiledChild ? (
       <EditableComponentBuilder
-        key={index}
+        key={compiledChild._id || index}
         compiled={compiledChild}
         index={index}
         length={compiledArray.length}
@@ -312,8 +313,13 @@ export type InternalNoCodeComponentProps = NoCodeComponentProps & {
   };
 };
 
-function ComponentBuilder(props: ComponentBuilderProps): ReactElement | null {
+function ComponentBuilderImpl(
+  props: ComponentBuilderProps
+): ReactElement | null {
   const { compiled, passedProps, path, components, ...restProps } = props;
+
+  const meta = useEasyblocksMetadata();
+  const externalData = useEasyblocksExternalData();
 
   if (compiled.disabled) {
     return <Fragment key={compiled._id} />;
@@ -323,9 +329,6 @@ function ComponentBuilder(props: ComponentBuilderProps): ReactElement | null {
     ...passedProps,
     ...restProps,
   };
-
-  const meta = useEasyblocksMetadata();
-  const externalData = useEasyblocksExternalData();
 
   /**
    * Component is build in editing mode only if compiled.__editing is set.
@@ -546,6 +549,49 @@ function mapExternalProps(
 
   return resultsProps;
 }
+
+function shallowEqualObj(
+  a: Record<string, any> | undefined,
+  b: Record<string, any> | undefined
+): boolean {
+  if (a === b) return true;
+  if (!a || !b || typeof a !== "object" || typeof b !== "object") {
+    return false;
+  }
+  const keysA = Object.keys(a);
+  const keysB = Object.keys(b);
+  if (keysA.length !== keysB.length) return false;
+  for (let i = 0; i < keysA.length; i++) {
+    const k = keysA[i];
+    if (a[k] !== b[k]) return false;
+  }
+  return true;
+}
+
+function areComponentBuilderPropsEqual(
+  prev: ComponentBuilderProps,
+  next: ComponentBuilderProps
+): boolean {
+  const prevRecord = prev as Record<string, any>;
+  const nextRecord = next as Record<string, any>;
+  const keysA = Object.keys(prevRecord);
+  const keysB = Object.keys(nextRecord);
+  if (keysA.length !== keysB.length) return false;
+  for (let i = 0; i < keysA.length; i++) {
+    const k = keysA[i];
+    if (k === "passedProps") {
+      if (!shallowEqualObj(prev.passedProps, next.passedProps)) return false;
+    } else if (prevRecord[k] !== nextRecord[k]) {
+      return false;
+    }
+  }
+  return true;
+}
+
+const ComponentBuilder = React.memo(
+  ComponentBuilderImpl,
+  areComponentBuilderPropsEqual
+);
 
 export { ComponentBuilder };
 

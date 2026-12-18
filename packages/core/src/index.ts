@@ -19,3 +19,14 @@ export * from "./responsiveness";
 export { spacingToPx, parseSpacing } from "./spacingToPx";
 export * from "./types";
 export * from "./EasyblocksBackend";
+export {
+  IndexedDBBackend,
+  createIndexedDBBackend,
+  type IndexedDBBackendOptions,
+} from "./IndexedDBBackend";
+export {
+  renderBox,
+  resolveTextValue,
+  getSectionPaintStyle,
+  type EasyblocksBoxElement,
+} from "./helpers/renderBox";

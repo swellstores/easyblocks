@@ -40,3 +40,6 @@ packages/cli/forestry/.env
 
 # Nx
 .nx/
+
+# Local packed SDK tarballs
+dist-packages/

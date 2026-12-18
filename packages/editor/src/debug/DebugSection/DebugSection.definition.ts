@@ -1,4 +1,4 @@
-import { NoCodeComponentDefinition } from "@swell/easyblocks-core";
+import { NoCodeComponentDefinition } from "@lololabs/easyblocks-core";
 
 export const debugSectionDefinition: NoCodeComponentDefinition = {
   id: "DebugSection",

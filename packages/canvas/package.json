@@ -1,0 +1,72 @@
+{
+  "name": "@lololabs/easyblocks-canvas",
+  "version": "1.0.0",
+  "description": "Lightweight standalone canvas runtime for LOLOLabs Easyblocks SDK",
+  "author": "LOLOLabs",
+  "license": "AGPL-3.0-only",
+  "keywords": [
+    "easyblocks",
+    "lololabs",
+    "canvas",
+    "iframe",
+    "visual-builder",
+    "react"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LOLOLabs/easyblocks.git",
+    "directory": "packages/canvas"
+  },
+  "homepage": "https://github.com/LOLOLabs/easyblocks#readme",
+  "bugs": {
+    "url": "https://github.com/LOLOLabs/easyblocks/issues"
+  },
+  "type": "module",
+  "main": "./dist/cjs/index.cjs",
+  "module": "./dist/es/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/es/index.js",
+      "require": "./dist/cjs/index.cjs"
+    }
+  },
+  "sideEffects": false,
+  "scripts": {
+    "dev": "concurrently -n bundle,emit-declarations 'rollup -c rollup.config.js --watch' 'tsc --watch --preserveWatchOutput'",
+    "build": "rollup -c rollup.config.js && tsc && node ../build-tools/src/fix-dts-specifiers.cjs ./dist/types",
+    "bundle": "rollup -c rollup.config.js",
+    "emit-declarations": "tsc && node ../build-tools/src/fix-dts-specifiers.cjs ./dist/types",
+    "test": "jest",
+    "lint": "eslint src/",
+    "check": "tsc --noEmit --emitDeclarationOnly false && eslint --quiet src/"
+  },
+  "dependencies": {
+    "@babel/runtime": "^7.21.0",
+    "@dnd-kit/core": "^6.0.8",
+    "@dnd-kit/sortable": "^7.0.2",
+    "@lololabs/easyblocks-core": "workspace:^"
+  },
+  "devDependencies": {
+    "@easyblocks/build-tools": "workspace:*",
+    "@jest/types": "^26.6.2",
+    "@types/jest": "^26.0.20",
+    "@types/react": "^18.2.20",
+    "@types/react-dom": "^18.2.7",
+    "jest": "^26.6.3"
+  },
+  "peerDependencies": {
+    "react": "^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0",
+    "react-dom": "^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0"
+  },
+  "files": [
+    "dist/",
+    "package.json",
+    "README.md",
+    "LICENSE.md"
+  ]
+}

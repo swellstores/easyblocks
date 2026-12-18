@@ -46,6 +46,7 @@ test("populates cache for given component if cache is empty", () => {
       values: {
         _component: "$TestComponent",
         _id: "xxx",
+        disabled: false,
         prop1: "Test",
       },
       params: {
@@ -63,12 +64,14 @@ test("populates cache for given component if cache is empty", () => {
     compiledValues: {
       _component: "$TestComponent",
       _id: "xxx",
+      disabled: false,
       prop1: "Test",
     },
     valuesAfterAuto: {
       values: {
         _component: "$TestComponent",
         _id: "xxx",
+        disabled: false,
         prop1: "Test",
       },
       params: {
@@ -83,6 +86,7 @@ test("populates cache for given component if cache is empty", () => {
       },
     },
     contextProps: {},
+    editingContextProps: undefined,
   });
 });
 
@@ -269,6 +273,7 @@ test("change of schema prop value of nested component triggers only recompilatio
       values: {
         _component: "$TestComponent1",
         _id: "zzz",
+        disabled: false,
         prop1: "Another test",
       },
       params: {
@@ -285,13 +290,16 @@ test("change of schema prop value of nested component triggers only recompilatio
     compiledValues: {
       _component: "$TestComponent1",
       _id: "zzz",
+      disabled: false,
       prop1: "Another test",
     },
     contextProps: {},
+    editingContextProps: undefined,
     values: {
       values: {
         _component: "$TestComponent1",
         _id: "zzz",
+        disabled: false,
         prop1: "Another test",
       },
       params: {
@@ -377,6 +385,7 @@ test("change of _itemProps triggers recompilation of the component that owns the
     },
     values: {
       _id: "xxx",
+      disabled: false,
       Components: [
         {
           _id: "yyy",
@@ -394,6 +403,7 @@ test("change of _itemProps triggers recompilation of the component that owns the
     values: {
       _component: "$TestComponent1",
       _id: "yyy",
+      disabled: false,
       prop1: "Test",
     },
     params: {
@@ -434,6 +444,7 @@ test("change of _itemProps triggers recompilation of the component that owns the
     values: {
       _component: "$TestComponent2",
       _id: "xxx",
+      disabled: false,
       Components: [
         {
           _id: "yyy",
@@ -517,6 +528,7 @@ test("change of context props triggers recompilation of component consuming them
     values: {
       _component: "$TestComponent2",
       _id: "xxx",
+      disabled: false,
       prop1: true,
       Component: [
         {
@@ -540,6 +552,7 @@ test("change of context props triggers recompilation of component consuming them
     values: {
       _component: "$TestComponent1",
       _id: "yyy",
+      disabled: false,
       prop1: false,
     },
     params: {

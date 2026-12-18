@@ -1,5 +1,5 @@
 import { useEffect, useRef, useCallback } from "react";
-import { NoCodeComponentEntry, Document } from "@swell/easyblocks-core";
+import { NoCodeComponentEntry, Document } from "@lololabs/easyblocks-core";
 import { deepClone, deepCompare } from "@easyblocks/utils";
 
 import { EditorContextType } from "./EditorContext";
@@ -18,11 +18,13 @@ export function useDataSaver(
   editorContext: EditorContextType
 ) {
   const remoteDocument = useRef<Document | null>(initialDocument);
-  remoteDocument.current = initialDocument;
+  const lastInitialKeyRef = useRef<string>(
+    `${initialDocument?.id ?? ""}:${initialDocument?.version ?? ""}`
+  );
+  const wasSaveNowCalled = useRef<boolean>(false);
 
   /**
    * This state variable is going to be used ONLY for comparison with local config in case of missing document.
-   * It's not going to change at any time during the lifecycle of this hook.
    */
   const initialConfigInCaseOfMissingDocument =
     useRef<NoCodeComponentEntry | null>(null);
@@ -32,6 +34,24 @@ export function useDataSaver(
       editorContext.form.values
     );
   }
+
+  const currentInitialKey = `${initialDocument?.id ?? ""}:${
+    initialDocument?.version ?? ""
+  }`;
+  if (lastInitialKeyRef.current !== currentInitialKey) {
+    lastInitialKeyRef.current = currentInitialKey;
+    remoteDocument.current = initialDocument;
+    wasSaveNowCalled.current = false;
+    if (initialDocument === null) {
+      initialConfigInCaseOfMissingDocument.current = deepClone(
+        editorContext.form.values
+      );
+    }
+  }
+
+  const lastSavedValuesRef = useRef<NoCodeComponentEntry>(
+    editorContext.form.values
+  );
 
   const editorContextRef = useRef(editorContext);
   editorContextRef.current = editorContext;
@@ -45,6 +65,13 @@ export function useDataSaver(
     }
 
     const localConfig = editorContext.form.values;
+    if (
+      remoteDocument.current !== null &&
+      localConfig === lastSavedValuesRef.current
+    ) {
+      return;
+    }
+
     const localConfigSnapshot = getConfigSnapshot(localConfig);
 
     const previousConfig = remoteDocument.current
@@ -73,6 +100,7 @@ export function useDataSaver(
     if (remoteDocument.current === null) {
       // There must be at least one change in order to create a new document, we're not storing empty temporary documents
       if (isConfigTheSame) {
+        lastSavedValuesRef.current = localConfig;
         return;
       }
 
@@ -90,6 +118,7 @@ export function useDataSaver(
         },
       });
 
+      lastSavedValuesRef.current = localConfig;
       await runSaveCallback();
     }
     // Document update
@@ -116,6 +145,7 @@ export function useDataSaver(
         });
 
         remoteDocument.current = latestDocument;
+        lastSavedValuesRef.current = latestConfig;
 
         // Notify when local config was modified
         if (!isConfigTheSame) {
@@ -129,7 +159,7 @@ export function useDataSaver(
       // No remote change occurred
       else {
         if (isConfigTheSame) {
-          // Let's do nothing, no remote and local change
+          lastSavedValuesRef.current = localConfig;
         } else {
           const updatedDocument = await editorContext.backend.documents.update({
             id: remoteDocument.current.id,
@@ -139,6 +169,7 @@ export function useDataSaver(
 
           remoteDocument.current.entry = localConfigSnapshot;
           remoteDocument.current.version = updatedDocument.version;
+          lastSavedValuesRef.current = localConfig;
 
           await runSaveCallback();
         }
@@ -147,31 +178,63 @@ export function useDataSaver(
   }, []);
 
   const inProgress = useRef<Promise<void> | null>(null);
-  const wasSaveNowCalled = useRef<boolean>(false);
 
   useEffect(() => {
-    const interval = setInterval(() => {
+    if (
+      remoteDocument.current !== null &&
+      lastInitialKeyRef.current ===
+        `${initialDocument?.id ?? ""}:${initialDocument?.version ?? ""}`
+    ) {
+      lastSavedValuesRef.current = editorContextRef.current.form.values;
+    }
+  }, [initialDocument?.id, initialDocument?.version]);
+
+  useEffect(() => {
+    let idleHandle: number | null = null;
+
+    const scheduleIdleTick = () => {
       // We ignore ticks when previous requests are in progress
       if (inProgress.current !== null || wasSaveNowCalled.current) {
         return;
       }
 
-      inProgress.current = onTick().finally(() => {
-        inProgress.current = null;
-      });
-    }, 5000);
+      const run = () => {
+        idleHandle = null;
+        if (inProgress.current !== null || wasSaveNowCalled.current) {
+          return;
+        }
+        inProgress.current = onTick().finally(() => {
+          inProgress.current = null;
+        });
+      };
+
+      const win = typeof window !== "undefined" ? (window as any) : undefined;
+      if (win && typeof win.requestIdleCallback === "function") {
+        idleHandle = win.requestIdleCallback(run, { timeout: 2000 });
+      } else {
+        run();
+      }
+    };
+
+    const interval = setInterval(scheduleIdleTick, 5000);
 
     return () => {
       clearInterval(interval);
+      const win = typeof window !== "undefined" ? (window as any) : undefined;
+      if (
+        idleHandle !== null &&
+        win &&
+        typeof win.cancelIdleCallback === "function"
+      ) {
+        win.cancelIdleCallback(idleHandle);
+      }
     };
   }, [initialDocument, onTick]);
 
-  const saveNow = useCallback(async () => {
-    wasSaveNowCalled.current = true;
-
+  const flushSave = useCallback(async () => {
     const { current: promise } = inProgress;
 
-    // Wait until inProgress is resolve
+    // Wait until inProgress is resolved
     if (promise) {
       try {
         await promise;
@@ -183,5 +246,10 @@ export function useDataSaver(
     await onTick();
   }, [onTick]);
 
-  return { saveNow };
+  const saveNow = useCallback(async () => {
+    wasSaveNowCalled.current = true;
+    await flushSave();
+  }, [flushSave]);
+
+  return { saveNow, flushSave };
 }

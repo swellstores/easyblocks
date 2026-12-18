@@ -1,5 +1,5 @@
 import React, { ReactNode } from "react";
-import { useEasyblocksCanvasContext } from "@swell/easyblocks-core/_internals";
+import { useEasyblocksCanvasContext } from "@lololabs/easyblocks-core/_internals";
 import { useCanvasGlobalKeyboardShortcuts } from "../useCanvasGlobalKeyboardShortcuts";
 
 interface CanvasRootProps {

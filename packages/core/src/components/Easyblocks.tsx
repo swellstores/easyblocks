@@ -1,5 +1,5 @@
 "use client";
-import React, { ReactElement, useEffect } from "react";
+import React, { ReactElement, useEffect, useMemo } from "react";
 import { RichTextClient } from "../compiler/builtins/$richText/$richText.client";
 import { RichTextBlockElementClient } from "../compiler/builtins/$richText/$richTextBlockElement/$richTextBlockElement.client";
 import { RichTextLineElementClient } from "../compiler/builtins/$richText/$richTextLineElement/$richTextLineElement.client";
@@ -33,6 +33,8 @@ const builtinComponents: ComponentBuilderProps["components"] = {
   "EditableComponentBuilder.client": ComponentBuilder,
 };
 
+const EMPTY_EXTERNAL_DATA: ExternalData = {};
+
 function Easyblocks({
   renderableDocument,
   externalData,
@@ -40,13 +42,49 @@ function Easyblocks({
   components,
 }: EasyblocksProps) {
   useEffect(() => {
-    document.documentElement.style.setProperty(
-      "--shopstory-viewport-width",
-      `calc(100vw - ${
+    let rafId: number | null = null;
+    let lastValue = "";
+
+    const updateViewportWidth = () => {
+      rafId = null;
+      const scrollbarWidth = Math.max(
+        0,
         window.innerWidth - document.documentElement.clientWidth
-      }px)`
-    );
-  });
+      );
+      const nextValue = `calc(100vw - ${scrollbarWidth}px)`;
+      if (nextValue !== lastValue) {
+        lastValue = nextValue;
+        document.documentElement.style.setProperty(
+          "--shopstory-viewport-width",
+          nextValue
+        );
+      }
+    };
+
+    const onResize = () => {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(updateViewportWidth);
+      }
+    };
+
+    updateViewportWidth();
+    window.addEventListener("resize", onResize, { passive: true });
+
+    return () => {
+      window.removeEventListener("resize", onResize);
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+      }
+    };
+  }, []);
+
+  const mergedComponents = useMemo(
+    () => ({
+      ...components,
+      ...builtinComponents,
+    }),
+    [components]
+  );
 
   const renderableContent = renderableDocument.renderableContent;
 
@@ -64,14 +102,13 @@ function Easyblocks({
 
   return (
     <EasyblocksMetadataProvider meta={renderableDocument.meta}>
-      <EasyblocksExternalDataProvider externalData={externalData ?? {}}>
+      <EasyblocksExternalDataProvider
+        externalData={externalData ?? EMPTY_EXTERNAL_DATA}
+      >
         <ComponentBuilder
           compiled={renderableContent}
           path={""}
-          components={{
-            ...components,
-            ...builtinComponents,
-          }}
+          components={mergedComponents}
         />
       </EasyblocksExternalDataProvider>
     </EasyblocksMetadataProvider>

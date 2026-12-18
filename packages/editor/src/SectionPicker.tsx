@@ -1,4 +1,4 @@
-import { Template } from "@swell/easyblocks-core";
+import { Template } from "@lololabs/easyblocks-core";
 import {
   ButtonGhostColor,
   Colors,

@@ -3,7 +3,7 @@ import {
   FetchOutputResources,
   InlineTypeWidgetComponentProps,
   WidgetComponentProps,
-} from "@swell/easyblocks-core";
+} from "@lololabs/easyblocks-core";
 import {
   ModalContext,
   GlobalModalStyles,
@@ -36,9 +36,12 @@ interface EasyblocksParentProps {
   >;
   components?: Record<string, ComponentType<any>>;
   scale?: boolean;
+  heightMode?: "viewport" | "container" | "full";
   canvasURL?: string;
   locale?: string;
   documentId?: string;
+  documentRevision?: number;
+  theme?: "studio" | "classic";
   rootComponent?: string;
   rootTemplate?: string;
   readOnly?: boolean;
@@ -117,6 +120,7 @@ export const EasyblocksParent = memo<EasyblocksParentProps>((props) => {
             locale={props.locale || editorSearchParams.locale || undefined}
             readOnly={props.readOnly ?? editorSearchParams.readOnly ?? true}
             documentId={props.documentId ?? editorSearchParams.documentId}
+            documentRevision={props.documentRevision}
             rootComponentId={
               props.rootComponent ?? editorSearchParams.rootComponentId ?? null
             }
@@ -128,6 +132,8 @@ export const EasyblocksParent = memo<EasyblocksParentProps>((props) => {
             widgets={widgets}
             components={props.components}
             scale={props.scale}
+            heightMode={props.heightMode}
+            theme={props.theme}
             canvasURL={props.canvasURL}
             pickers={pickers}
             disableShortcuts={props.disableShortcuts}

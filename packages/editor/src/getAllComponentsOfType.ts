@@ -2,7 +2,7 @@ import { EditorContextType } from "./EditorContext";
 import {
   ComponentDefinitionShared,
   isNoCodeComponentOfType,
-} from "@swell/easyblocks-core";
+} from "@lololabs/easyblocks-core";
 
 export function getAllComponentsOfType(
   type: string,

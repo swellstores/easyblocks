@@ -1,10 +1,10 @@
-import { SchemaProp } from "@swell/easyblocks-core";
+import { SchemaProp } from "@lololabs/easyblocks-core";
 import {
   findComponentDefinitionById,
   isSchemaPropActionTextModifier,
   isSchemaPropTextModifier,
   parsePath,
-} from "@swell/easyblocks-core/_internals";
+} from "@lololabs/easyblocks-core/_internals";
 import { EditorContextType } from "./EditorContext";
 
 export function pathToCompiledPath(

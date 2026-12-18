@@ -1,9 +1,9 @@
-import { NoCodeComponentEntry } from "@swell/easyblocks-core";
+import { NoCodeComponentEntry } from "@lololabs/easyblocks-core";
 import {
   CompilationContextType,
   createTestCompilationContext,
   // @ts-ignore
-} from "@swell/easyblocks-core/_internals";
+} from "@lololabs/easyblocks-core/_internals";
 import { configMap } from "./configMap";
 
 function createCard(color: string) {

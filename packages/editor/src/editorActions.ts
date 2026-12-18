@@ -2,13 +2,13 @@ import {
   NoCodeComponentEntry,
   ComponentSchemaProp,
   isNoCodeComponentOfType,
-} from "@swell/easyblocks-core";
+} from "@lololabs/easyblocks-core";
 import {
   CompilationContextType,
   duplicateConfig,
   findComponentDefinitionById,
   parsePath,
-} from "@swell/easyblocks-core/_internals";
+} from "@lololabs/easyblocks-core/_internals";
 import {
   dotNotationGet,
   last,

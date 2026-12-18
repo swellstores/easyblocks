@@ -1,12 +1,11 @@
-import { NoCodeComponentEntry } from "@swell/easyblocks-core";
+import { NoCodeComponentEntry } from "@lololabs/easyblocks-core";
 import {
   findComponentDefinition,
   stripRichTextPartSelection,
-} from "@swell/easyblocks-core/_internals";
+} from "@lololabs/easyblocks-core/_internals";
 import {
   ButtonPrimary,
   ButtonSecondary,
-  Colors,
   Fonts,
 } from "@easyblocks/design-system";
 import { dotNotationGet } from "@easyblocks/utils";
@@ -19,7 +18,9 @@ const IdWrapper = styled.div`
   display: block;
   padding: 16px;
   ${Fonts.body}
-  color: ${Colors.black40};
+  font-size: 11px;
+  color: #94a3b8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 `;
 
 interface SidebarFooterProps {

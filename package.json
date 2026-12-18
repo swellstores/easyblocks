@@ -2,16 +2,18 @@
   "name": "root",
   "private": true,
   "scripts": {
-    "dev": "lerna run --stream dev --scope '@swell/easyblocks-core' --scope '@swell/easyblocks-editor'",
+    "dev": "lerna run --stream dev --scope '@lololabs/easyblocks-core' --scope '@lololabs/easyblocks-canvas' --scope '@lololabs/easyblocks-editor'",
     "nuke": "./scripts/nuke.sh",
     "clean": "./scripts/clean.sh",
     "build": "nx run-many --target build --exclude website",
     "test": "nx run-many --target test",
     "lint": "nx affected --target lint --base origin/main -- --quiet",
-    "lint:packages": "nx run-many --target lint --projects '@easyblocks/*' -- --quiet",
+    "lint:packages": "nx run-many --target lint --projects '@lololabs/*,@easyblocks/*' -- --quiet",
     "lint:all": "nx run-many --target lint -- --quiet",
     "check": "nx run-many --target check",
     "prepare": "husky install",
+    "pack:sdk": "pnpm run build && node scripts/pack-sdk.mjs",
+    "publish:sdk": "pnpm run build && pnpm run check && pnpm run test && pnpm -r --filter \"@lololabs/*\" publish --access public --no-git-checks",
     "publish-prerelease": "lerna version --no-private && npm run build && lerna publish from-git",
     "supabase-start": "supabase start",
     "supabase-stop": "supabase stop",
@@ -62,7 +64,9 @@
   },
   "pnpm": {
     "overrides": {
-      "@types/react": "^18.2.20"
+      "@types/react": "^18.2.20",
+      "react": "^18.3.1",
+      "react-dom": "^18.3.1"
     }
   }
 }

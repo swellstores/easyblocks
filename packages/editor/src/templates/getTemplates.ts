@@ -5,12 +5,12 @@ import {
   Template,
   UserDefinedTemplate,
   getDefaultLocale,
-} from "@swell/easyblocks-core";
+} from "@lololabs/easyblocks-core";
 import {
   InternalComponentDefinition,
   findComponentDefinitionById,
   normalize,
-} from "@swell/easyblocks-core/_internals";
+} from "@lololabs/easyblocks-core/_internals";
 import { uniqueId } from "@easyblocks/utils";
 import { EditorContextType } from "../EditorContext";
 import { configMap } from "../utils/config/configMap";

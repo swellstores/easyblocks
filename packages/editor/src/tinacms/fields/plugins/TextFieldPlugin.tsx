@@ -1,5 +1,8 @@
-import { LocalTextReference, ResponsiveValue } from "@swell/easyblocks-core";
-import { InternalField, useTextValue } from "@swell/easyblocks-core/_internals";
+import { LocalTextReference, ResponsiveValue } from "@lololabs/easyblocks-core";
+import {
+  InternalField,
+  useTextValue,
+} from "@lololabs/easyblocks-core/_internals";
 import { Input } from "@easyblocks/design-system";
 import React from "react";
 import { FieldRenderProps } from "react-final-form";

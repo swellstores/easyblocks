@@ -1,6 +1,5 @@
 import React, { useMemo, useState, useCallback, memo } from "react";
 import styled from "styled-components";
-import { Colors } from "@easyblocks/design-system";
 
 interface EditorIframeWrapperProps {
   width: number;
@@ -52,7 +51,12 @@ export const EditorIframe = memo(
 const IframeContainer = styled.div`
   position: relative;
   flex: 1 1 auto;
-  background: ${Colors.black100};
+  background-color: var(--eb-stage-bg, #eef2f6);
+  background-image: radial-gradient(
+    var(--eb-stage-dot, #cbd5e1) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
 `;
 
 const IframeInnerContainer = styled.div`
@@ -69,5 +73,8 @@ const IframeInnerContainer = styled.div`
 const Iframe = styled.iframe`
   background: white;
   border: none;
+  border-radius: 6px;
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.1),
+    0 0 0 1px rgba(15, 23, 42, 0.06);
   transform-origin: center;
 `;

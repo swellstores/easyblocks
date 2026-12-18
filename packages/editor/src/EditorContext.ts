@@ -10,12 +10,12 @@ import {
   TokenTypeDefinition,
   TokenTypeWidgetComponentProps,
   Widget,
-} from "@swell/easyblocks-core";
+} from "@lololabs/easyblocks-core";
 import {
   EditorContextType as BaseEditorContextType,
   CompilationCache,
   InternalAnyField,
-} from "@swell/easyblocks-core/_internals";
+} from "@lololabs/easyblocks-core/_internals";
 import React, { ComponentType, useContext } from "react";
 import { Form } from "./form";
 import { ActionsType, InternalWidgetComponentProps } from "./types";

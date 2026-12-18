@@ -3,12 +3,12 @@ import {
   NoCodeComponentEntry,
   ComponentSchemaProp,
   Template,
-} from "@swell/easyblocks-core";
+} from "@lololabs/easyblocks-core";
 import {
   duplicateConfig,
   findComponentDefinition,
   normalize,
-} from "@swell/easyblocks-core/_internals";
+} from "@lololabs/easyblocks-core/_internals";
 import { dotNotationGet } from "@easyblocks/utils";
 
 import { useEditorContext } from "./EditorContext";

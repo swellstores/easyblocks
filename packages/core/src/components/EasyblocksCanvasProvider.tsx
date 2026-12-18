@@ -4,6 +4,7 @@ import React, {
   useContext,
   useState,
   useEffect,
+  useRef,
   ComponentType,
 } from "react";
 import { EditorContextType } from "../_internals";
@@ -28,6 +29,20 @@ export type EasyblocksCanvasState = {
   disableShortcuts: boolean;
 };
 
+export type EasyblocksCanvasBridgePayload = Omit<
+  EasyblocksCanvasState,
+  "components"
+>;
+
+export interface EasyblocksCanvasBridge {
+  current: EasyblocksCanvasBridgePayload | null;
+  listeners: Set<(payload: EasyblocksCanvasBridgePayload) => void>;
+  subscribe: (
+    fn: (payload: EasyblocksCanvasBridgePayload) => void
+  ) => () => void;
+  emit: (payload: EasyblocksCanvasBridgePayload) => void;
+}
+
 const EasyblocksCanvasContext = createContext<EasyblocksCanvasState | null>(
   null
 );
@@ -42,16 +57,51 @@ const EasyblocksCanvasProvider: React.FC<EasyblocksCanvasProviderProps> = ({
   components,
 }) => {
   const [state, setState] = useState<EasyblocksCanvasState | null>(null);
+  const componentsRef = useRef(components);
+  componentsRef.current = components;
 
   useEffect(() => {
-    const handler = (event: any) => {
-      if (event.data.type === "@easyblocks/canvas-data") {
-        const data = JSON.parse(event.data.data);
-        setState((prevState) => ({ ...prevState, ...data, components }));
+    let unsubscribeBridge: (() => void) | null = null;
+
+    try {
+      const parentWindow =
+        window.parent && window.parent !== window
+          ? (window.parent as Window & {
+              __easyblocksCanvasBridge?: EasyblocksCanvasBridge;
+            })
+          : null;
+      const bridge = parentWindow?.__easyblocksCanvasBridge ?? null;
+      if (bridge && typeof bridge.subscribe === "function") {
+        unsubscribeBridge = bridge.subscribe((data) => {
+          setState({
+            ...data,
+            components: componentsRef.current,
+          });
+        });
+      }
+    } catch {
+      // Cross-origin parent fallback to postMessage
+    }
+
+    const handler = (event: MessageEvent) => {
+      if (event.data && event.data.type === "@easyblocks/canvas-data") {
+        const data =
+          typeof event.data.data === "string"
+            ? JSON.parse(event.data.data)
+            : event.data.data;
+        setState((prevState) => ({
+          ...prevState,
+          ...data,
+          components: componentsRef.current,
+        }));
       }
     };
+
     window.addEventListener("message", handler);
     return () => {
+      if (unsubscribeBridge) {
+        unsubscribeBridge();
+      }
       window.removeEventListener("message", handler);
     };
   }, []);

@@ -1,8 +1,8 @@
 import {
   NoCodeComponentEntry,
   NoCodeComponentDefinition,
-} from "@swell/easyblocks-core";
-import * as internals from "@swell/easyblocks-core/_internals";
+} from "@lololabs/easyblocks-core";
+import * as internals from "@lololabs/easyblocks-core/_internals";
 import { uniqueId } from "@easyblocks/utils";
 import { Form } from "../form";
 import { insertCommand } from "./insert";

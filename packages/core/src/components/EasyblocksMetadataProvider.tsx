@@ -1,7 +1,7 @@
 "use client";
 
 import { createStitches } from "@stitches/core";
-import React, { createContext, ReactNode, useContext } from "react";
+import React, { createContext, ReactNode, useContext, useRef } from "react";
 import { easyblocksStitchesInstances } from "./ssr";
 import { CompilationMetadata } from "../types";
 
@@ -23,13 +23,31 @@ const EasyblocksMetadataProvider: React.FC<EasyblocksMetadataProviderProps> = ({
     easyblocksStitchesInstances.push(createStitches({}));
   }
 
+  const valueRef = useRef<(CompilationMetadata & { stitches: any }) | null>(
+    null
+  );
+  const prevKeyRef = useRef<string | null>(null);
+
+  const defs = meta?.vars?.definitions;
+  const defKey = defs
+    ? `${(defs.components || []).map((d) => d.id).join(",")}|${
+        (defs.actions || []).length
+      }|${(defs.links || []).length}|${(defs.textModifiers || []).length}`
+    : "";
+  const currentKey = `${meta?.vars?.locale ?? ""}:${
+    meta?.vars?.devices?.length ?? 0
+  }:${defKey}`;
+
+  if (!valueRef.current || prevKeyRef.current !== currentKey) {
+    prevKeyRef.current = currentKey;
+    valueRef.current = {
+      ...meta,
+      stitches: easyblocksStitchesInstances[0],
+    };
+  }
+
   return (
-    <EasyblocksMetadataContext.Provider
-      value={{
-        ...meta,
-        stitches: easyblocksStitchesInstances[0],
-      }}
-    >
+    <EasyblocksMetadataContext.Provider value={valueRef.current}>
       {children}
     </EasyblocksMetadataContext.Provider>
   );

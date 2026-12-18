@@ -11,19 +11,26 @@ interface InlineTextProps {
   stitches: any;
 }
 
-export function InlineTextarea({
-  path,
-  placeholder,
-  stitches,
-}: InlineTextProps) {
-  const [isEnabled, setIsEnabled] = useState(false);
-  const textAreaRef = useRef<ElementRef<"textarea">>(null);
-
+export function InlineTextarea(props: InlineTextProps) {
   const canvasContext = useEasyblocksCanvasContext();
 
   if (!canvasContext) {
     return null;
   }
+
+  return <InlineTextareaInner {...props} canvasContext={canvasContext} />;
+}
+
+function InlineTextareaInner({
+  path,
+  placeholder,
+  stitches,
+  canvasContext,
+}: InlineTextProps & {
+  canvasContext: NonNullable<ReturnType<typeof useEasyblocksCanvasContext>>;
+}) {
+  const [isEnabled, setIsEnabled] = useState(false);
+  const textAreaRef = useRef<ElementRef<"textarea">>(null);
 
   const { formValues, locale, locales } = canvasContext;
 

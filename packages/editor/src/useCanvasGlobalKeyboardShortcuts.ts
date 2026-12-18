@@ -1,10 +1,10 @@
 import {
   duplicateConfig,
   useEasyblocksCanvasContext,
-} from "@swell/easyblocks-core/_internals";
+} from "@lololabs/easyblocks-core/_internals";
 import { dotNotationGet, preOrderPathComparator } from "@easyblocks/utils";
 import { useEffect } from "react";
-import { AnyContextWithDefinitions } from "@swell/easyblocks-core/";
+import { AnyContextWithDefinitions } from "@lololabs/easyblocks-core";
 import { ExtraKeys, useWindowKeyDown } from "./useWindowKeyDown";
 
 const GLOBAL_SHORTCUTS_KEYS = [

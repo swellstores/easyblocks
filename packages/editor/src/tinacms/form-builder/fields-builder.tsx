@@ -1,5 +1,5 @@
-import { InternalField } from "@swell/easyblocks-core/_internals";
-import { Colors, Fonts, Icons, Typography } from "@easyblocks/design-system";
+import { InternalField } from "@lololabs/easyblocks-core/_internals";
+import { Fonts, Icons, Typography } from "@easyblocks/design-system";
 import { toArray } from "@easyblocks/utils";
 import React, { useContext, useMemo, memo } from "react";
 import styled, { css } from "styled-components";
@@ -25,7 +25,7 @@ import { LocalFieldPlugin } from "../fields/plugins/LocalFIeld";
 import { PositionFieldPlugin } from "../fields/plugins/PositionFieldPlugin";
 import { FieldPlugin } from "./field-plugin";
 import { createFieldController } from "./utils/createFieldController";
-import { GroupDefinition } from "@swell/easyblocks-core";
+import { GroupDefinition } from "@lololabs/easyblocks-core";
 
 export interface FieldBuilderProps {
   form: Form;
@@ -197,8 +197,8 @@ export const FieldsBuilder = memo(({ form, fields }: FieldsBuilderProps) => {
     <div
       css={css`
         height: 1px;
-        margin-top: -1px;
-        background-color: ${Colors.black10};
+        margin-top: 4px;
+        background-color: var(--eb-surface-hover, #f1f5f9);
       `}
     />
   );
@@ -296,10 +296,16 @@ const FieldsGroupLabel = styled.div`
   justify-content: space-between;
   width: 100%;
 
-  padding: 20px 16px 10px 16px;
+  padding: 14px 16px 8px;
 
   ${Fonts.label};
-  color: #000;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--eb-text-muted, #64748b);
+  user-select: none;
+  transition: color 120ms ease;
 `;
 
 const FieldsGroup = styled.div`
@@ -317,10 +323,19 @@ const FieldsGroup = styled.div`
       display: none;
       content: "";
     }
+
+    svg {
+      color: #94a3b8;
+      transition: transform 150ms ease, color 150ms ease;
+    }
   }
 
   details summary {
     cursor: pointer;
+
+    &:hover ${FieldsGroupLabel} {
+      color: var(--eb-text, #0f172a);
+    }
   }
 
   details[open] summary {

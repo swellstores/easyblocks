@@ -1,4 +1,4 @@
-import { NoCodeComponentEntry } from "@swell/easyblocks-core";
+import { NoCodeComponentEntry } from "@lololabs/easyblocks-core";
 import { deepClone } from "@easyblocks/utils";
 
 /**

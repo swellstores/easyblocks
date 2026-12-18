@@ -1,8 +1,8 @@
 import {
   isTrulyResponsiveValue,
   responsiveValueForceGet,
-} from "@swell/easyblocks-core";
-import { InternalField } from "@swell/easyblocks-core/_internals";
+} from "@lololabs/easyblocks-core";
+import { InternalField } from "@lololabs/easyblocks-core/_internals";
 import { dotNotationGet, toArray } from "@easyblocks/utils";
 import { EditorContextType } from "../../../../EditorContext";
 import { Form } from "../../../../form";

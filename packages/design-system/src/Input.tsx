@@ -36,6 +36,8 @@ const StyledInput = styled.input<InputProps & { isRaw?: boolean }>`
   ${(p) => !p.isRaw && getControlPadding()}
 
   ${Fonts.body};
+  font-size: 12.5px;
+  color: var(--eb-text, #0f172a);
 
   text-align: ${(p) => (p.align === "right" ? "right" : "left")};
 `;

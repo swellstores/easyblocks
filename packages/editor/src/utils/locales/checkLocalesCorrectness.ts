@@ -1,4 +1,4 @@
-import { getDefaultLocale, Locale } from "@swell/easyblocks-core";
+import { getDefaultLocale, Locale } from "@lololabs/easyblocks-core";
 
 export function checkLocalesCorrectness(locales: Locale[]): boolean {
   if (locales.length === 0) {

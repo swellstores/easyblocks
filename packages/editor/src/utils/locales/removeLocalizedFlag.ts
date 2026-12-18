@@ -1,5 +1,5 @@
-import { NoCodeComponentEntry } from "@swell/easyblocks-core";
-import { CompilationContextType } from "@swell/easyblocks-core/_internals";
+import { NoCodeComponentEntry } from "@lololabs/easyblocks-core";
+import { CompilationContextType } from "@lololabs/easyblocks-core/_internals";
 import { configMap } from "../config/configMap";
 
 export function removeLocalizedFlag(

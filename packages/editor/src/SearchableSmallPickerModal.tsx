@@ -3,7 +3,7 @@ import React, { ChangeEvent, useState } from "react";
 import { useEditorContext } from "./EditorContext";
 import { Template } from "./types";
 import { TemplatePicker, TemplatesDictionary } from "./TemplatePicker";
-import { ComponentDefinitionShared } from "@swell/easyblocks-core";
+import { ComponentDefinitionShared } from "@lololabs/easyblocks-core";
 
 function checkQueryForTemplate(
   query: string,

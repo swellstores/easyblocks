@@ -3,12 +3,12 @@ import {
   NoCodeComponentEntry,
   ComponentSchemaProp,
   SchemaProp,
-} from "@swell/easyblocks-core";
+} from "@lololabs/easyblocks-core";
 import {
   CompilationContextType,
   duplicateConfig,
   findComponentDefinition,
-} from "@swell/easyblocks-core/_internals";
+} from "@lololabs/easyblocks-core/_internals";
 import { includesAny } from "@easyblocks/utils";
 import { Form } from "../form";
 import { normalizeToStringArray } from "../normalizeToStringArray";

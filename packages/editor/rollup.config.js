@@ -64,7 +64,7 @@ const baseConfig = {
     /@babel\/runtime/,
     /lodash/,
     /react-dom/,
-    /@swell\/easyblocks-core/,
+    /@lololabs\/easyblocks-core/,
   ],
 };
 

@@ -1,6 +1,7 @@
 "use client";
 import { deepClone, deepCompare, dotNotationGet } from "@easyblocks/utils";
-import throttle from "lodash/throttle";
+import lodash from "lodash";
+const { throttle } = lodash;
 import React, {
   useEffect,
   useLayoutEffect,

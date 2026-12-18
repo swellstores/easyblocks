@@ -2,11 +2,11 @@ import {
   ComponentSchemaProp,
   Field,
   NoCodeComponentEntry,
-} from "@swell/easyblocks-core";
+} from "@lololabs/easyblocks-core";
 import {
   findComponentDefinitionById,
   parsePath,
-} from "@swell/easyblocks-core/_internals";
+} from "@lololabs/easyblocks-core/_internals";
 import { ButtonGhost, Icons, Typography } from "@easyblocks/design-system";
 import { toArray } from "@easyblocks/utils";
 import React, { useContext, useRef } from "react";
@@ -141,6 +141,7 @@ function IdentityField({ input, field }: IdentityFieldProps) {
         gap: 8px;
         min-height: 28px;
         padding: 10px;
+        background-color: var(--eb-surface-muted, #f8fafc);
       `}
     >
       <div

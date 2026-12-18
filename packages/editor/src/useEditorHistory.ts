@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import ReactDOM from "react-dom";
-import type { NoCodeComponentEntry } from "@swell/easyblocks-core";
+import type { NoCodeComponentEntry } from "@lololabs/easyblocks-core";
 
 import { EditorHistory, HistoryEntry } from "./EditorHistory";
 
@@ -14,12 +14,15 @@ interface UseEditorHistoryParameters {
   onChange: (editorHistoryChange: EditorHistoryChange) => void;
 }
 
+const batchUpdates =
+  ReactDOM.unstable_batchedUpdates ?? ((fn: () => void) => fn());
+
 function useEditorHistory({ onChange }: UseEditorHistoryParameters) {
   const editorHistory = useMemo<EditorHistory>(() => new EditorHistory(), []);
 
   return useMemo(() => {
     function undo(): void {
-      ReactDOM.unstable_batchedUpdates(() => {
+      batchUpdates(() => {
         const entry = editorHistory.back();
 
         if (entry === null) {
@@ -36,7 +39,7 @@ function useEditorHistory({ onChange }: UseEditorHistoryParameters) {
     }
 
     function redo() {
-      ReactDOM.unstable_batchedUpdates(() => {
+      batchUpdates(() => {
         const entry = editorHistory.forward();
 
         if (!entry) {
@@ -57,8 +60,13 @@ function useEditorHistory({ onChange }: UseEditorHistoryParameters) {
       editorHistory.push(entry);
     }
 
+    function reset(entry: HistoryEntry) {
+      editorHistory.reset(entry);
+    }
+
     return {
       push,
+      reset,
       redo,
       undo,
       editorHistoryInstance: editorHistory,

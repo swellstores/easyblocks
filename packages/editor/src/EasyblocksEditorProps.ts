@@ -5,7 +5,7 @@ import {
   ExternalData,
   InlineTypeWidgetComponentProps,
   WidgetComponentProps,
-} from "@swell/easyblocks-core";
+} from "@lololabs/easyblocks-core";
 import React, { ComponentType } from "react";
 import { TemplatePicker } from "./TemplatePicker";
 
@@ -25,6 +25,9 @@ export type EasyblocksEditorProps = {
     | ComponentType<InlineTypeWidgetComponentProps<any>>
   >;
   canvasURL?: string;
+  heightMode?: "viewport" | "container" | "full";
+  documentRevision?: number;
+  theme?: "studio" | "classic";
   scale?: boolean;
   isCanvas?: boolean;
   pickers?: Record<string, TemplatePicker>;

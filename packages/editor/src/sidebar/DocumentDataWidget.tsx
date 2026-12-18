@@ -2,8 +2,8 @@ import {
   getExternalReferenceLocationKey,
   isResolvedCompoundExternalDataValue,
   type ExternalDataCompoundResourceResolvedResult,
-} from "@swell/easyblocks-core";
-import { findComponentDefinitionById } from "@swell/easyblocks-core/_internals";
+} from "@lololabs/easyblocks-core";
+import { findComponentDefinitionById } from "@lololabs/easyblocks-core/_internals";
 import { Typography } from "@easyblocks/design-system";
 import { assertDefined, dotNotationGet } from "@easyblocks/utils";
 import React from "react";

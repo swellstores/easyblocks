@@ -1,19 +1,39 @@
 {
-  "name": "@swell/easyblocks-core",
+  "name": "@lololabs/easyblocks-core",
   "type": "module",
-  "version": "1.0.24",
-  "description": "No-code ecommerce builder for headless CMS",
+  "version": "1.0.0",
+  "description": "LOLOLabs Easyblocks SDK core compiler, runtime, and helpers",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LOLOLabs/easyblocks.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/LOLOLabs/easyblocks#readme",
+  "bugs": {
+    "url": "https://github.com/LOLOLabs/easyblocks/issues"
+  },
   "scripts": {
-    "dev": "NODE_ENV=development concurrently -n bundle,emit-declarations 'rollup -c rollup.config.js --watch' 'tsc --watch --preserveWatchOutput'",
-    "build": "npm run bundle && npm run emit-declarations",
-    "bundle": "NODE_ENV=production rollup -c rollup.config.js",
-    "emit-declarations": "tsc",
+    "dev": "concurrently -n bundle,emit-declarations 'rollup -c rollup.config.js --watch' 'tsc --watch --preserveWatchOutput'",
+    "build": "rollup -c rollup.config.js && tsc && node ../build-tools/src/fix-dts-specifiers.cjs ./dist/types",
+    "bundle": "rollup -c rollup.config.js",
+    "emit-declarations": "tsc && node ../build-tools/src/fix-dts-specifiers.cjs ./dist/types",
     "bundle-declarations": "api-extractor run --local",
     "test": "jest",
-    "check": "tsc && eslint --quiet src/"
+    "check": "tsc --noEmit --emitDeclarationOnly false && eslint --quiet src/"
   },
-  "author": "Shopstory z o.o.",
-  "license": "ISC",
+  "author": "LOLOLabs",
+  "license": "AGPL-3.0-only",
+  "keywords": [
+    "easyblocks",
+    "lololabs",
+    "visual-builder",
+    "page-builder",
+    "cms",
+    "react"
+  ],
   "dependencies": {
     "@babel/runtime": "^7.21.0",
     "@stitches/core": "^1.2.8",
@@ -41,8 +61,8 @@
     "jest": "^26.6.3"
   },
   "peerDependencies": {
-    "react": "^16.8.0 || ^17.0.0-rc.1 || ^18.0.0",
-    "react-dom": "^16.8.0 || ^17.0.0-rc.1 || ^18.0.0"
+    "react": "^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0",
+    "react-dom": "^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0"
   },
   "main": "./dist/cjs/index.cjs",
   "module": "./dist/es/index.js",
@@ -63,6 +83,7 @@
   "files": [
     "dist/",
     "package.json",
+    "README.md",
     "LICENSE.md"
   ]
 }

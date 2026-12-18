@@ -1,5 +1,5 @@
 import React, { useMemo, memo } from "react";
-import { CompiledComponentConfig } from "@swell/easyblocks-core";
+import { CompiledComponentConfig } from "@lololabs/easyblocks-core";
 import { Fonts } from "@easyblocks/design-system";
 import { dotNotationGet } from "@easyblocks/utils";
 import styled from "styled-components";

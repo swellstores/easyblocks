@@ -10,9 +10,8 @@ import {
   responsiveValueFill,
   responsiveValueForceGet,
   responsiveValueGetDefinedValue,
-} from "@swell/easyblocks-core";
+} from "@lololabs/easyblocks-core";
 import {
-  Colors,
   Input,
   Select,
   SelectItem,
@@ -425,7 +424,12 @@ function isValidFontTokenValue(value: unknown): value is {
 const Root = styled.div`
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  width: 100%;
+  align-items: stretch;
+
+  & > button {
+    width: 100%;
+  }
 `;
 
 export const TokenFieldPlugin = {
@@ -464,7 +468,7 @@ const SelectColorTokenItem = forwardRef<
             cy="8.00024"
             r="6.78931"
             fill={props.previewColor ?? "#fff"}
-            stroke={Colors.black100}
+            stroke="rgba(15, 23, 42, 0.18)"
           />
         </svg>
         <span>{props.children}</span>

@@ -1,5 +1,5 @@
 import React, { useContext } from "react";
-import { NoCodeComponentEntry } from "@swell/easyblocks-core";
+import { NoCodeComponentEntry } from "@lololabs/easyblocks-core";
 
 export const ConfigAfterAutoContext =
   React.createContext<NoCodeComponentEntry | null>(null);

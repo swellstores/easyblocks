@@ -18,7 +18,11 @@ const ToggleGroup = memo<ToggleGroupProps>(
         onValueChange={onChange}
         css={`
           display: flex;
-          gap: 4px;
+          background-color: var(--eb-surface-hover, #f1f5f9);
+          padding: 3px;
+          border-radius: 8px;
+          gap: 2px;
+          border: 1px solid var(--eb-border, #e2e8f0);
           flex-wrap: nowrap;
         `}
       >
@@ -41,24 +45,34 @@ const ToggleGroupItem = forwardRef<HTMLButtonElement, ToggleGroupItemProps>(
         css={`
           all: unset;
           box-sizing: border-box;
-          height: 28px;
-          width: 28px;
+          height: 26px;
+          width: 30px;
           display: flex;
           align-items: center;
           justify-content: center;
           background-color: transparent;
+          color: var(--eb-text-muted, #64748b);
+          border-radius: 6px;
+          transition: background-color 120ms ease, color 120ms ease,
+            box-shadow 120ms ease;
 
           &[aria-checked="true"] {
-            background-color: ${Colors.black10};
+            background-color: #ffffff;
+            color: var(--eb-text, #0f172a);
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1),
+              0 0 0 1px rgba(15, 23, 42, 0.04);
           }
-
-          border-radius: 2px;
 
           @media (hover: hover) {
             cursor: pointer;
 
             &:hover {
-              box-shadow: 0 0 0 1px ${Colors.black10};
+              color: var(--eb-text, #0f172a);
+              background-color: rgba(255, 255, 255, 0.65);
+            }
+
+            &[aria-checked="true"]:hover {
+              background-color: #ffffff;
             }
           }
 

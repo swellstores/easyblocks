@@ -5,7 +5,7 @@ import {
   ExternalData,
   ExternalReference,
   WidgetComponentProps,
-} from "@swell/easyblocks-core";
+} from "@lololabs/easyblocks-core";
 import { EditorContextType } from "./EditorContext";
 
 export type OpenComponentPickerConfig = {
@@ -102,6 +102,7 @@ export type FieldMixedValue = { __mixed__: true };
 export type EditorWindowAPI = {
   editorContext: EditorContextType;
   onUpdate?: () => void; // this function will be called by parent window when data is changed, child should "subscribe" to this function
+  flushSave?: () => Promise<void>;
   meta: CompilationMetadata;
   compiled: CompiledShopstoryComponentConfig;
   externalData: ExternalData;

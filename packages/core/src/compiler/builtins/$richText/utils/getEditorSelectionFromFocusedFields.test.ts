@@ -57,7 +57,7 @@ test("returns editor selection for selection of single text part", () => {
   expect(
     getEditorSelectionFromFocusedFields(
       ["richText.elements.en.0.elements.0.elements.0.{2,6}"],
-      testForm
+      testForm.values
     )
   ).toEqual({
     anchor: {
@@ -73,7 +73,7 @@ test("returns editor selection for selection of single text part", () => {
   expect(
     getEditorSelectionFromFocusedFields(
       ["richText.elements.en.0.elements.1.elements.1.{2,8}"],
-      testForm
+      testForm.values
     )
   ).toEqual({
     anchor: {
@@ -89,7 +89,7 @@ test("returns editor selection for selection of single text part", () => {
   expect(
     getEditorSelectionFromFocusedFields(
       ["richText.elements.en.0.elements.0.elements.0"],
-      testForm
+      testForm.values
     )
   ).toEqual({
     anchor: {
@@ -105,7 +105,7 @@ test("returns editor selection for selection of single text part", () => {
   expect(
     getEditorSelectionFromFocusedFields(
       ["richText.elements.en.0.elements.1.elements.1"],
-      testForm
+      testForm.values
     )
   ).toEqual({
     anchor: {
@@ -126,7 +126,7 @@ test("returns editor selection for selection of multiple parts", () => {
         "richText.elements.en.0.elements.0.elements.0.{2,11}",
         "richText.elements.en.0.elements.0.elements.1.{0,8}",
       ],
-      testForm
+      testForm.values
     )
   ).toEqual({
     anchor: {
@@ -145,7 +145,7 @@ test("returns editor selection for selection of multiple parts", () => {
         "richText.elements.en.0.elements.0.elements.0",
         "richText.elements.en.0.elements.0.elements.1",
       ],
-      testForm
+      testForm.values
     )
   ).toEqual({
     anchor: {

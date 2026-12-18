@@ -1,8 +1,8 @@
-import { SchemaProp } from "@swell/easyblocks-core";
+import { SchemaProp } from "@lololabs/easyblocks-core";
 import {
   InternalComponentDefinition,
   InternalField,
-} from "@swell/easyblocks-core/_internals";
+} from "@lololabs/easyblocks-core/_internals";
 import { last } from "@easyblocks/utils";
 import { getUniqueValues } from "../../fields/components/getUniqueValues";
 

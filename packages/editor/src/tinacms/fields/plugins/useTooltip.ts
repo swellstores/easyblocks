@@ -43,6 +43,7 @@ function useTooltip({
     },
     {
       isOpen,
+      shouldSkipAnimation: false,
       open: () => {
         setIsOpen(true);
       },

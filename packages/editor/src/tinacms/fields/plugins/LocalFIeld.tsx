@@ -1,7 +1,7 @@
 import React from "react";
 import { FieldRenderProps } from "react-final-form";
-import { InternalField } from "@swell/easyblocks-core/_internals";
-import { LocalValue } from "@swell/easyblocks-core";
+import { InternalField } from "@lololabs/easyblocks-core/_internals";
+import { LocalValue } from "@lololabs/easyblocks-core";
 
 import { useEditorContext } from "../../../EditorContext";
 

@@ -10,7 +10,7 @@ import {
   EasyblocksCanvasProvider,
   RichTextEditor,
   TextEditor,
-} from "@swell/easyblocks-core/_internals";
+} from "@lololabs/easyblocks-core/_internals";
 import EditableComponentBuilder from "./EditableComponentBuilder/EditableComponentBuilder.editor";
 import TypePlaceholder from "./Placeholder";
 
@@ -80,10 +80,13 @@ export const EasyblocksEditor = memo<EasyblocksEditorProps>((props) => {
           widgets={props.widgets}
           components={props.components}
           scale={props.scale}
+          heightMode={props.heightMode}
           canvasURL={props.canvasURL}
           readOnly={props.readOnly}
           locale={props.locale}
           documentId={props.documentId}
+          documentRevision={props.documentRevision}
+          theme={props.theme}
           rootTemplate={props.rootTemplate}
           rootComponent={props.rootComponent}
           pickers={props.pickers}

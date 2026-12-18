@@ -1,4 +1,4 @@
-import { Config } from "@swell/easyblocks-core";
+import { Config } from "@lololabs/easyblocks-core";
 
 const validate = (value: any) => {
   return (

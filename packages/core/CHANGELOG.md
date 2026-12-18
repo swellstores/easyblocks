@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 1.0.0
+
+- Forked and published as `@lololabs/easyblocks-core` with React 16.8–19 peer dependency support.
+- Added rAF-throttled `--shopstory-viewport-width` updates, memoized `mergedComponents`, and `EMPTY_EXTERNAL_DATA` in `<Easyblocks />`.
+- Added zero-copy same-origin `window.parent.__easyblocksCanvasBridge` subscription with `postMessage` fallback in `EasyblocksCanvasProvider`.
+- Stabilized `EasyblocksMetadataProvider` context value and `ComponentBuilder` list keys (`_id`) + `React.memo`.
+- Added `renderBox`, `resolveTextValue`, `getSectionPaintStyle`, `IndexedDBBackend`, and `createIndexedDBBackend`.
+
 ## [1.0.24](https://github.com/swellstores/easyblocks/compare/v1.0.23...v1.0.24) (2025-05-12)
 
 **Note:** Version bump only for package @swell/easyblocks-core

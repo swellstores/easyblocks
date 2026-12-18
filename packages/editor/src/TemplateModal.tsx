@@ -12,7 +12,7 @@ import {
   useToaster,
 } from "@easyblocks/design-system";
 import { useEditorContext } from "./EditorContext";
-import { Backend } from "@swell/easyblocks-core";
+import { Backend } from "@lololabs/easyblocks-core";
 
 type TemplateModalProps = {
   action: OpenTemplateModalAction;

@@ -1,4 +1,4 @@
-import { ComponentDefinitionShared, Template } from "@swell/easyblocks-core";
+import { ComponentDefinitionShared, Template } from "@lololabs/easyblocks-core";
 
 export type TemplatesDictionary = {
   [componentId: string]: {

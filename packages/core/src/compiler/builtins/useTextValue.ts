@@ -1,5 +1,6 @@
 import { cleanString } from "@easyblocks/utils";
-import debounce from "lodash/debounce";
+import lodash from "lodash";
+const { debounce } = lodash;
 import React from "react";
 import { Locale, getFallbackForLocale } from "../../locales";
 

@@ -5,6 +5,9 @@ const path = require("node:path");
 
 const NODE_ENV =
   process.env.NODE_ENV === "development" ? "development" : "production";
+if (!process.env.NODE_ENV) {
+  process.env.NODE_ENV = NODE_ENV;
+}
 const isProduction = NODE_ENV === "production";
 const isDevelopment = NODE_ENV === "development";
 

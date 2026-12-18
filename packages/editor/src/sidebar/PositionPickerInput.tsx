@@ -2,7 +2,7 @@ import {
   Position,
   PositionHorizontal,
   PositionVertical,
-} from "@swell/easyblocks-core";
+} from "@lololabs/easyblocks-core";
 import { Colors } from "@easyblocks/design-system";
 import * as RadixRadioGroup from "@radix-ui/react-radio-group";
 import React from "react";

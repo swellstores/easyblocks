@@ -1,15 +1,14 @@
 import { useDndContext } from "@dnd-kit/core";
 import { useSortable } from "@dnd-kit/sortable";
-import { PlaceholderAppearance } from "@swell/easyblocks-core";
+import { PlaceholderAppearance } from "@lololabs/easyblocks-core";
 import {
   parsePath,
   useEasyblocksCanvasContext,
   useEasyblocksMetadata,
-} from "@swell/easyblocks-core/_internals";
+} from "@lololabs/easyblocks-core/_internals";
 import { Colors, Fonts } from "@easyblocks/design-system";
 import { toArray } from "@easyblocks/utils";
 import React from "react";
-import { EditorContextType } from "./EditorContext";
 
 type PlaceholderProps = {
   onClick: () => void;
@@ -127,7 +126,15 @@ export default function TypePlaceholder(
     return null;
   }
 
-  const { formValues } = canvasContext;
+  return <TypePlaceholderInner {...props} canvasContext={canvasContext} />;
+}
+
+function TypePlaceholderInner(
+  props: TypePlaceholderComponentBuilderProps & {
+    canvasContext: NonNullable<ReturnType<typeof useEasyblocksCanvasContext>>;
+  }
+) {
+  const { formValues } = props.canvasContext;
   const meta = useEasyblocksMetadata();
   const dndContext = useDndContext();
 

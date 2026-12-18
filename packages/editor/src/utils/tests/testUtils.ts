@@ -1,8 +1,8 @@
-import { Devices } from "@swell/easyblocks-core";
+import { Devices } from "@lololabs/easyblocks-core";
 import {
   CompilationCache,
   createTestCompilationContext,
-} from "@swell/easyblocks-core/_internals";
+} from "@lololabs/easyblocks-core/_internals";
 import { EditorContextType } from "../../EditorContext";
 import { Form } from "../../form";
 
